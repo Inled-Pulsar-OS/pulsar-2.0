@@ -3,7 +3,7 @@
 Landing page for Pulsar OS 2.0 and the Discord bot that feeds it.
 
 - Site: https://2.inled.es (Astro on Cloudflare Workers)
-- Bot: https://pulsar-20-bot.xestiona-inledgroup.workers.dev (Discord HTTP interactions)
+- Bot: (see cf)
 
 ## How it works
 
