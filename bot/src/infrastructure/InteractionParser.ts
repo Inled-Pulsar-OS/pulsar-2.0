@@ -7,6 +7,8 @@ export interface DiscordInteraction {
   channel_id?: string;
   member?: { roles?: string[] };
   data?: {
+    /** 1 = slash command, 2 = user context menu, 3 = message context menu. */
+    type?: number;
     name?: string;
     target_id?: string;
     options?: { name: string; value?: unknown }[];
@@ -52,6 +54,11 @@ function rolesOf(interaction: DiscordInteraction): string[] {
   return interaction.member?.roles ?? [];
 }
 
+/** Message context menus arrive as interaction type 2 with data.type 3. */
+export function isMessageCommand(interaction: DiscordInteraction): boolean {
+  return interaction.data?.type === 3 || typeof interaction.data?.target_id === 'string';
+}
+
 /**
  * Turns a raw interaction into an intent. Returns null for anything the bot
  * does not handle (other commands, components, modals).
@@ -60,8 +67,8 @@ export function parseInteraction(interaction: DiscordInteraction): BotCommand | 
   const name = interaction.data?.name ?? '';
   const roles = rolesOf(interaction);
 
-  // Message context menu (right click, Apps). Any name from this app means publish.
-  if (interaction.type === 3) {
+  // Message context menu (right click, Apps). Any command from this app means publish.
+  if (isMessageCommand(interaction)) {
     const targetId = interaction.data?.target_id;
     const channelId = interaction.channel_id;
     if (!targetId || !channelId) return null;
@@ -86,13 +93,6 @@ export function parseInteraction(interaction: DiscordInteraction): BotCommand | 
   }
 
   if (name === COMMAND_PUBLISH || name === CONTEXT_MENU_PUBLISH) {
-    if (interaction.type === 3) {
-      const targetId = interaction.data?.target_id;
-      const channelId = interaction.channel_id;
-      if (!targetId || !channelId) return null;
-      return { kind: 'publish', roles, channelId, messageId: targetId };
-    }
-
     const link = optionValue(interaction, 'message_link');
     if (!link) return null;
     const parsed = parseMessageLink(link);

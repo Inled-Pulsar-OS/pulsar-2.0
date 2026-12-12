@@ -222,7 +222,10 @@ export async function initFeed(): Promise<void> {
 
   let feed: FeedDocument;
   try {
-    const response = await fetch('/api/feed.json', { headers: { accept: 'application/json' } });
+    const response = await fetch('/api/feed.json', {
+      cache: 'no-store',
+      headers: { accept: 'application/json' },
+    });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     feed = (await response.json()) as FeedDocument;
   } catch (error) {

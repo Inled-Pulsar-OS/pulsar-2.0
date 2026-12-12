@@ -363,13 +363,15 @@
   .shot__caption {
     margin-top: 12px;
     padding-inline: 4px;
-    font-size: 13px;
-    color: #6f6f76;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #b9b9c1;
     text-align: left;
   }
 
   .shot__caption a {
-    color: #9a9aa1;
+    color: #86868b;
+    font-size: 13px;
     text-decoration: none;
   }
 

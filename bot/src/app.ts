@@ -5,6 +5,7 @@ import { UnpublishMessage } from './application/UnpublishMessage';
 import { DiscordResponder } from './infrastructure/DiscordResponder';
 import { DiscordRestGateway } from './infrastructure/DiscordRestGateway';
 import {
+  isMessageCommand,
   parseInteraction,
   type BotCommand,
   type DiscordInteraction,
@@ -108,7 +109,7 @@ export function createApplication(env: BotEnv) {
     }
 
     // Right-click on a message: ask for an optional title first.
-    if (interaction.type === 3 && command.kind === 'publish') {
+    if (isMessageCommand(interaction) && command.kind === 'publish') {
       return json({ type: 9, data: buildPublishModal(command.channelId, command.messageId) });
     }
 
