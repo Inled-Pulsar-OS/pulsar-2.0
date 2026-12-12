@@ -11,7 +11,9 @@ const {
   description = 'Pulsar OS 2.0 is coming. Follow the build through screenshots and clips shared by the community on Discord.',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://2.inled.es');
+const origin = Astro.site ?? new URL('https://2.inled.es');
+const canonical = new URL(Astro.url.pathname, origin);
+const socialImage = new URL('/og.png', origin);
 ---
 
 <!doctype html>
@@ -31,7 +33,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://2.inled.es'
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Pulsar OS" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Pulsar OS 2.0" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
   </head>
 
   <body>
