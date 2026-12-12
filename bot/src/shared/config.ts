@@ -4,7 +4,7 @@ export interface BotEnv {
   DISCORD_PUBLIC_KEY?: string;
   DISCORD_BOT_TOKEN?: string;
   ALLOWED_ROLE_ID?: string;
-  ALLOWED_CHANNEL_ID?: string;
+  ALLOWED_GUILD_ID?: string;
   FEED_KEY?: string;
   FEED_WEB_URL?: string;
 }
@@ -14,7 +14,7 @@ export interface BotConfig {
   publicKey: string;
   botToken: string;
   allowedRoleId: string;
-  allowedChannelId: string;
+  allowedGuildId: string;
   feedKey: string;
   webUrl: string;
 }
@@ -34,7 +34,7 @@ export function readConfig(env: BotEnv): BotConfig {
     publicKey: required(env.DISCORD_PUBLIC_KEY, 'DISCORD_PUBLIC_KEY'),
     botToken: required(env.DISCORD_BOT_TOKEN, 'DISCORD_BOT_TOKEN'),
     allowedRoleId: required(env.ALLOWED_ROLE_ID, 'ALLOWED_ROLE_ID'),
-    allowedChannelId: required(env.ALLOWED_CHANNEL_ID, 'ALLOWED_CHANNEL_ID'),
+    allowedGuildId: required(env.ALLOWED_GUILD_ID, 'ALLOWED_GUILD_ID'),
     feedKey: env.FEED_KEY ?? 'feed:v1',
     webUrl: env.FEED_WEB_URL ?? 'https://2.inled.es',
   };

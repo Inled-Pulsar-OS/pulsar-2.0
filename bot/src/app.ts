@@ -16,8 +16,6 @@ import { readConfig, type BotEnv } from './shared/config';
 import { UserFacingError } from './shared/errors';
 import { verifyDiscordSignature } from './shared/verify';
 
-const EPHEMERAL = 64;
-
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -81,30 +79,25 @@ export function createApplication(env: BotEnv) {
       command = parseInteraction(interaction);
     } catch (error) {
       const message = error instanceof UserFacingError ? error.message : 'I could not read that message.';
-      return json({ type: 4, data: { content: message, flags: EPHEMERAL } });
+      return json({ type: 4, data: { content: message } });
     }
 
     if (!command) {
-      return json({
-        type: 4,
-        data: { content: 'I do not handle that command.', flags: EPHEMERAL },
-      });
+      return json({ type: 4, data: { content: 'I do not handle that command.' } });
     }
 
-    if (interaction.channel_id !== config.allowedChannelId) {
+    // The bot works in one server, in any of its channels.
+    if (!interaction.guild_id || interaction.guild_id !== config.allowedGuildId) {
       return json({
         type: 4,
-        data: { content: `I only work in <#${config.allowedChannelId}>.`, flags: EPHEMERAL },
+        data: { content: 'This bot only works in the Pulsar OS server.' },
       });
     }
 
     if (!dispatcher.isAuthorized(command)) {
       return json({
         type: 4,
-        data: {
-          content: `You need the <@&${config.allowedRoleId}> role to do that.`,
-          flags: EPHEMERAL,
-        },
+        data: { content: `You need the <@&${config.allowedRoleId}> role to do that.` },
       });
     }
 
@@ -116,7 +109,8 @@ export function createApplication(env: BotEnv) {
     // Discord wants an answer within 3 seconds. Acknowledge, then work.
     ctx.waitUntil(execute(command, interaction.token));
 
-    return json({ type: 5, data: { flags: EPHEMERAL } });
+    // A public reply: everyone in the channel sees the result.
+    return json({ type: 5 });
   }
 
   return { handle };

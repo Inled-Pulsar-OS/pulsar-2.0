@@ -5,6 +5,7 @@ export interface DiscordInteraction {
   type: number;
   token: string;
   channel_id?: string;
+  guild_id?: string;
   member?: { roles?: string[] };
   data?: {
     /** 1 = slash command, 2 = user context menu, 3 = message context menu. */

@@ -64,8 +64,8 @@
     min-height: 100svh;
     color: var(--fg);
     font-family: var(--font-text);
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     background-image:
@@ -361,17 +361,17 @@
   }
 
   .shot__caption {
-    margin-top: 12px;
+    margin-top: 14px;
     padding-inline: 4px;
-    font-size: 16px;
-    line-height: 1.45;
-    color: #b9b9c1;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #d0d0d7;
     text-align: left;
   }
 
   .shot__caption a {
-    color: #86868b;
-    font-size: 13px;
+    color: #94949c;
+    font-size: 16px;
     text-decoration: none;
   }
 
@@ -380,8 +380,9 @@
   }
 
   .flow__empty {
-    max-width: 40ch;
-    color: var(--fg-muted);
+    max-width: 42ch;
+    font-size: 20px;
+    color: #a1a1a8;
     text-align: center;
   }
 
@@ -396,7 +397,7 @@
     background: none;
     color: #9a9aa1;
     font: inherit;
-    font-size: 14px;
+    font-size: 17px;
     cursor: pointer;
     border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     transition:
@@ -427,7 +428,7 @@
     border-radius: 10px;
     background: rgba(18, 18, 20, 0.95);
     backdrop-filter: blur(10px);
-    font-size: 14px;
+    font-size: 16px;
     color: var(--fg);
   }
 
@@ -474,8 +475,10 @@
   }
 
   .lightbox__caption {
-    font-size: 13px;
-    color: #9a9aa1;
+    max-width: 70ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #b9b9c1;
     text-align: center;
   }
 
