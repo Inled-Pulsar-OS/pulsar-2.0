@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pulsar-20",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-06-14",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "FEED",
+      "id": "42cce4499f964b8f9352bf2655841cd9"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "2.inled.es",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "FEED_CACHE_TTL": "60",
+    "MEDIA_CACHE_TTL": "43200"
+  }
+}

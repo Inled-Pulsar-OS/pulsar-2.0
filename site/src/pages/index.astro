@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import MediaFlow from '../components/MediaFlow.astro';
+
+export const prerender = true;
+---
+
+<Layout>
+  <a class="skip-link" href="#feed">Skip to community media</a>
+
+  <main>
+    <Hero />
+    <MediaFlow />
+  </main>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import discordSvg from '../icons/discord.svg?raw';
+import telegramSvg from '../icons/telegram.svg?raw';
+
+interface Props {
+  name: 'discord' | 'telegram';
+}
+
+const { name } = Astro.props;
+
+const source = name === 'discord' ? discordSvg : telegramSvg;
+
+// Drop the Font Awesome comment and make the glyph follow the text colour.
+const markup = source
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace('<svg ', '<svg fill="currentColor" aria-hidden="true" focusable="false" ');
+---
+
+<span class="icon" set:html={markup} />
