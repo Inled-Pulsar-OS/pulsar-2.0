@@ -13,8 +13,26 @@ import {
 import { KvFeedRepository } from './infrastructure/KvFeedRepository';
 import { buildPublishModal } from './infrastructure/PublishModal';
 import { readConfig, type BotEnv } from './shared/config';
-import { UserFacingError } from './shared/errors';
+import { DiscordApiError, UserFacingError } from './shared/errors';
 import { verifyDiscordSignature } from './shared/verify';
+
+function describe(error: unknown): string {
+  if (error instanceof Error) return `${error.name}: ${error.message}`.slice(0, 300);
+  return String(error).slice(0, 300);
+}
+
+function describeDiscordError(error: DiscordApiError): string {
+  if (error.status === 401) {
+    return 'Discord rejected my bot token (401). Set the DISCORD_BOT_TOKEN secret again with a fresh token.';
+  }
+  if (error.status === 403) {
+    return 'Discord says I cannot do that (403). Give the bot View Channels and Read Message History in this channel.';
+  }
+  if (error.status === 404) {
+    return 'Discord says that channel or message does not exist (404).';
+  }
+  return `Discord answered ${error.status}. ${error.message}`;
+}
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -48,8 +66,14 @@ export function createApplication(env: BotEnv) {
         return;
       }
 
-      console.error('[bot] command failed', error);
-      await responder.followUp(token, 'Something went wrong. Try again in a moment.');
+      if (error instanceof DiscordApiError) {
+        console.error('[bot] discord rejected the call', error.status, error.message);
+        await responder.followUp(token, describeDiscordError(error));
+        return;
+      }
+
+      console.error('[bot] command failed', error instanceof Error ? error.stack : error);
+      await responder.followUp(token, `Something went wrong: ${describe(error)}`);
     }
   }
 
